@@ -282,6 +282,19 @@
       </li>
     </ul>
 
+    <h2 id="distance">Distance by Radio</h2>
+    <p class="intro">How far apart people are, from small boards they carry, in place of Bluetooth signal strength. One ESP32-C3 SuperMini per person, up to five in a group. Every board has a three-digit number, as in Class 13. The examples use 910 to 914. For your own board, change the number in the Arduino code and at the top of sketch.js. Run Board Check on each new board first.</p>
+    <ul>
+      <li><a href="distance/0-board-check/">0 Board Check</a> <a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/distance/0-board-check">code</a> <a class="code" href="distance/0-board-check/ESP32Check.zip">ESP32Check.zip</a><span class="what">Plug in a new board and press Connect. It says what the board is, and whether it can time Wi-Fi. Then it listens to channels 1 to 11 and picks the quietest of 1, 6 and 11. Every board in the class uses that one. Chrome on a laptop.</span></li>
+      <li><a href="distance/1-signal-strength/">1 Signal Strength</a> <a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/distance/1-signal-strength">code</a> <a class="code" href="distance/1-signal-strength/SignalStrength.zip">SignalStrength.zip</a><span class="what">Each board hears the others in its group (ESP-NOW) and sends their signal strength to its phone. The phone shows you in the middle and the others around you. The stronger, the nearer. Chrome on Android or a laptop. On an iPhone, open it in the Bluefy app.</span></li>
+      <li><a href="distance/2-time-of-flight/">2 Time of Flight</a> <a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/distance/2-time-of-flight">code</a> <a class="code" href="distance/2-time-of-flight/TimeOfFlight.zip">TimeOfFlight.zip</a><span class="what">The boards take turns timing Wi-Fi messages there and back (FTM). The phone shows the others in metres, with a ring every metre. Each pair needs one calibration, 1 m apart. Steadier than signal strength, and slower. On an iPhone, open it in the Bluefy app.</span></li>
+      <li><a href="distance/3-to-the-laptop/laptop/">3 To the Laptop</a> <a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/distance/3-to-the-laptop">code</a> <a class="code" href="distance/3-to-the-laptop/Gateway.zip">Gateway.zip</a><span class="what">One more board, on the laptop&rsquo;s USB cable, hears every board. The laptop shows every pair in one table, a minute of each pair as lines, and a set 1 m button for each pair. It saves the readings as a CSV, and shares the table in a Share room. Chrome on a laptop. Phones join with its QR code.</span>
+        <ul>
+          <li><a href="distance/3-to-the-laptop/phone/">Phone page</a><span class="what">Finds your board in the laptop&rsquo;s table and shows the others around you, in metres, or by signal strength. No Bluetooth, so it works in Safari. Join it from the laptop&rsquo;s QR code, then type your board number.</span></li>
+        </ul>
+      </li>
+    </ul>
+
   </main>
 
 </body>
