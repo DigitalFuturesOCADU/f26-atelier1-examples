@@ -57,7 +57,7 @@ void setup() {
   }
 
   WiFi.mode(WIFI_STA);
-  WiFi.setTxPower(WIFI_POWER_8_5dBm);   // the same strength the other examples use
+  WiFi.setTxPower(WIFI_POWER_19_5dBm);  // full power, as the other examples use
   delay(2000);                          // time to open the Serial Monitor
 }
 

@@ -25,6 +25,7 @@
  *   BOARD_NUMBER  your own number, three digits. The same number goes in your p5 sketch.
  *   GROUP         your group's number, from 1 to 99. Every board in the group uses the same one.
  *   CHANNEL       the radio channel. Every board in the class uses the same one.
+ *   POWER         leave it at full, unless the board keeps losing its partner.
  *
  * WIRING: nothing. The board's own radio does the work.
  *
@@ -40,10 +41,14 @@
 #include <BLEServer.h>
 #include <BLEDevice.h>
 
-// 1. YOUR NUMBER, YOUR GROUP AND THE CHANNEL
+// 1. YOUR NUMBER, YOUR GROUP, THE CHANNEL AND THE POWER
 #define BOARD_NUMBER "910"
 const int GROUP = 1;
 const int CHANNEL = 1;              // 1, 6 or 11. Board Check (example 0) shows which is quietest
+// How loud the radio is. Every board uses the same, so their signal strengths compare.
+// Full power. At 8.5 dBm, two boards a metre apart lost half their messages.
+// Some SuperMinis lose Wi-Fi at full power. If this board keeps losing its partner, try WIFI_POWER_8_5dBm
+const wifi_power_t POWER = WIFI_POWER_19_5dBm;
 
 // 2. THE FEEL
 const float SMOOTHING = 0.2;        // 0.1 is slow and steady. 0.5 is fast and jumpy
@@ -104,7 +109,7 @@ void setup() {
   // 4. START THE RADIO ON THE CLASS CHANNEL
   arrivals = xQueueCreate(16, sizeof(Arrival));
   WiFi.mode(WIFI_STA);
-  WiFi.setTxPower(WIFI_POWER_8_5dBm);   // the same strength on every board, so their RSSI compares
+  WiFi.setTxPower(POWER);   // the same strength on every board, so their RSSI compares
   WiFi.setChannel(CHANNEL);
 
   // 5. START ESP-NOW. onMessage() runs each time a message arrives

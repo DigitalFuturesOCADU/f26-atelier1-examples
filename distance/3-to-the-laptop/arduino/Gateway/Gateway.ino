@@ -78,7 +78,6 @@ void setup() {
   // 3. START THE RADIO ON THE CLASS CHANNEL, AND LISTEN
   arrivals = xQueueCreate(32, sizeof(Arrival));
   WiFi.mode(WIFI_STA);
-  WiFi.setTxPower(WIFI_POWER_8_5dBm);
   WiFi.setChannel(CHANNEL);
   if (esp_now_init() != ESP_OK) {
     Serial.println("{\"gateway\":\"ESP-NOW did not start. Press RESET.\"}");

@@ -28,6 +28,7 @@
  *   BOARD_NUMBER  your own number, three digits. The same number goes in your p5 sketch.
  *   GROUP         your group's number, from 1 to 99. Every board in the group uses the same one.
  *   CHANNEL       the radio channel. Every board in the class uses the same one.
+ *   POWER         leave it at full, unless the board keeps losing its partner.
  *   OFFSET_CM     the calibration. Every board reads too far, sometimes by many metres.
  *                 To find how much: put two boards exactly 1 m apart, nothing between them, and
  *                 wait 15 seconds. The Serial Monitor shows the distance. OFFSET_CM is that
@@ -50,10 +51,14 @@
 #include <BLEServer.h>
 #include <BLEDevice.h>
 
-// 1. YOUR NUMBER, YOUR GROUP AND THE CHANNEL
+// 1. YOUR NUMBER, YOUR GROUP, THE CHANNEL AND THE POWER
 #define BOARD_NUMBER "910"
 const int GROUP = 1;
 const int CHANNEL = 1;              // 1, 6 or 11. Board Check (example 0) shows which is quietest
+// How loud the radio is. Every board uses the same, so their signal strengths compare.
+// Full power. At 8.5 dBm, two boards a metre apart lost half their messages.
+// Some SuperMinis lose Wi-Fi at full power. If this board keeps losing its partner, try WIFI_POWER_8_5dBm
+const wifi_power_t POWER = WIFI_POWER_19_5dBm;
 
 // 2. THE CALIBRATION, in cm. Taken off every distance this board measures
 const int OFFSET_CM = 0;
@@ -152,7 +157,7 @@ void setup() {
   // 6. START THE TIMING NETWORK ON THE CLASS CHANNEL
   // Hidden, with a password nobody needs: it only answers timing requests
   WiFi.mode(WIFI_AP_STA);
-  WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  WiFi.setTxPower(POWER);
   WiFi.onEvent(onTiming, ARDUINO_EVENT_WIFI_FTM_REPORT);
   WiFi.softAP("ftm-" BOARD_NUMBER, "only-for-timing", CHANNEL, 1, 1, true);   // the last true: answer timing requests
   fewerBeacons();
