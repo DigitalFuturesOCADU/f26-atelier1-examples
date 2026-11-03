@@ -135,6 +135,7 @@ long clockOffset = 0;        // the group's clock is millis() + clockOffset
 long lastSlot = -1;
 bool timing = false;         // a timing request is out
 unsigned long timingSince = 0;
+Partner *timingWho = NULL;   // the partner being timed
 unsigned long timingTotal = 0;   // how long the requests took, to print
 int timingCount = 0;
 unsigned long lastSend = 0;
@@ -184,11 +185,13 @@ void loop() {
   // 10. TAKE OUT EVERY TIMING RESULT
   Timing t;
   while (xQueueReceive(timings, &t, 0) == pdTRUE) {
+    if (!timing) continue;          // a late answer to a request already given up
     timing = false;
     timingTotal += millis() - timingSince;
     timingCount++;
     Partner *p = partnerWithAp(t.ap);
     if (p == NULL) continue;
+    p->tries++;
     if (t.ok) {
       addSample(p, max(0, t.cm - offsetFor(p->board)));
       p->worked++;
@@ -198,6 +201,7 @@ void loop() {
   if (timing && millis() - timingSince > 3000) {
     esp_wifi_ftm_end_session();
     timing = false;
+    timingWho->tries++;             // a turn that didn't work
   }
 
   // a board that has gone quiet is forgotten
@@ -218,10 +222,12 @@ void loop() {
     lastSlot = slot;
     Partner *p = partnerThisTurn(slot);
     if (p != NULL && !timing) {
-      p->tries++;
       if (WiFi.initiateFTM(FRAMES, BURST_PERIOD, CHANNEL, p->ap)) {
         timing = true;
         timingSince = millis();
+        timingWho = p;
+      } else {
+        p->tries++;                 // the request didn't go out: a turn that didn't work
       }
     }
   }
@@ -353,12 +359,14 @@ void onTiming(arduino_event_t *event) {
 }
 
 // The network sends a beacon to say it is there, ten times a second by default.
-// Twenty-five boards doing that would fill the channel. Once a second is enough:
-// the partners already have its address from its ESP-NOW messages
+// Twenty-five boards doing that would fill the channel, so this halves it.
+// Not fewer: a timing waits for the partner's next beacon. At one a second, a timing took
+// up to 1.3 seconds, longer than a turn. At five a second it takes 0.25 to 0.45 seconds.
+// The number is in steps of 1.024 ms, so 200 is about a fifth of a second
 void fewerBeacons() {
   wifi_config_t config;
   esp_wifi_get_config(WIFI_IF_AP, &config);
-  config.ap.beacon_interval = 1000;
+  config.ap.beacon_interval = 200;
   esp_wifi_set_config(WIFI_IF_AP, &config);
 }
 
