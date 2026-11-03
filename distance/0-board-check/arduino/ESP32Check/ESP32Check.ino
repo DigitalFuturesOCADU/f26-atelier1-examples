@@ -29,6 +29,7 @@
 
 #include <WiFi.h>
 #include <esp_wifi.h>
+#include <esp_mac.h>
 
 // 1. THE CHANNELS TO CHECK. North America uses 1 to 11
 const int LAST_CHANNEL = 11;
@@ -78,7 +79,10 @@ void printTheBoard() {
   Serial.printf("Chip: %s, revision %d, %d MHz, %d MB flash\n", ESP.getChipModel(), ESP.getChipRevision(),
                 ESP.getCpuFreqMHz(), ESP.getFlashChipSize() / (1024 * 1024));
   Serial.println("Address (Wi-Fi):    " + WiFi.macAddress());
-  Serial.println("Address (network):  " + WiFi.softAPmacAddress());
+  // the address of the hidden network example 2 runs. It isn't running here, so ask the chip
+  uint8_t ap[6];
+  esp_read_mac(ap, ESP_MAC_WIFI_SOFTAP);
+  Serial.printf("Address (network):  %02X:%02X:%02X:%02X:%02X:%02X\n", ap[0], ap[1], ap[2], ap[3], ap[4], ap[5]);
 #if CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT && CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT
   const char *ftm = "yes";
 #else
