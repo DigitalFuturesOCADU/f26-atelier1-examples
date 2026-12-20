@@ -318,8 +318,8 @@ little-endian. For example 3, set `TELL_MY_PHONE = false` on the boards. The lap
 reading for a CSV, and has a **set 1 m** button for each pair: time of flight reads a fixed amount too
 far for each pair, often 20 m or more, and the button takes it off (kept in `localStorage`).
 `TimeOfFlight` has the same correction as `OFFSET_CM` and `PARTNER_OFFSETS`. Rebuild the zips with
-`sh distance/make-zips.sh`. Written before the boards arrived: the sketches compile and the pages run
-with made-up readings, but nothing here has run on a board yet.
+`sh distance/make-zips.sh`. Tested on two ESP32-C3 SuperMinis (revision v0.4): every Time of Flight
+timing worked, 0.23 to 0.43 s each.
 
 ## Web editor copies
 
