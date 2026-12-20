@@ -306,6 +306,34 @@ tracking for five colours at once (biggest patch of each), mapped to the floor b
 dragged corners; its `phone/` page is the colour, full screen. It reuses Class 10's `frame.js` and
 `camera-on.js`, and keeps its corners and picked colours in `localStorage`.
 
+## Distance by Radio
+
+`distance/`: how far apart people are, measured between small boards they carry, in place of the
+Bluetooth signal strength in Class 13's Proximity. One ESP32-C3 SuperMini per person, up to five in a
+group (esp32 core 3.3 or later, board **Nologo ESP32C3 Super Mini**, no libraries to install). Each
+board has a three-digit `BOARD_NUMBER`, as in Class 13; the examples use 910 to 914. Boards with the
+same `GROUP` and `CHANNEL` find each other. Each broadcasts one ESP-NOW message five times a second
+(`Message` in each sketch, 36 bytes: its number, a group clock, its network address, and up to four
+partners `{ board, rssi, cm }`).
+
+| Folder | Board sketch | What it measures | The page |
+|---|---|---|---|
+| `0-board-check` | `ESP32Check` | the chip and its revision (FTM needs revision 3 or later), and the traffic on channels 1 to 11 | laptop, Web Serial: a bar for each channel, the quietest of 1, 6 and 11 |
+| `1-signal-strength` | `SignalStrength` | the signal strength (RSSI) of each partner's ESP-NOW messages, smoothed | phone, Web Bluetooth |
+| `2-time-of-flight` | `TimeOfFlight` | Wi-Fi round trip time (FTM, 802.11mc) to each partner. Each board runs a hidden network to be timed, and the boards take turns timing each other on a shared clock | phone, Web Bluetooth |
+| `3-to-the-laptop` | `Gateway` | nothing: a board on the laptop's USB prints every message it hears as a line of JSON | `laptop/`: Web Serial and Share; `phone/`: reads Share, no Bluetooth |
+
+Examples 1 and 2 use the core's own BLE library, with the Class 13 UUIDs (service
+`19b10000-e8f2-537e-4f6c-d104768a1` + board number) and one more characteristic, `19b10005-...`
+(`partners`, notify): 5 bytes a partner, `uint16` board, `int8` rssi, `uint16` cm (`0xFFFF` is none),
+little-endian. For example 3, set `TELL_MY_PHONE = false` on the boards. The laptop page writes
+`shared.pairs` (`{ '910-911': { a, b, group, cm, rssi } }`) in the Share room `distance`, keeps every
+reading for a CSV, and has a **set 1 m** button for each pair: time of flight reads a fixed amount too
+far for each pair, often 20 m or more, and the button takes it off (kept in `localStorage`).
+`TimeOfFlight` has the same correction as `OFFSET_CM` and `PARTNER_OFFSETS`. Rebuild the zips with
+`sh distance/make-zips.sh`. Tested on two ESP32-C3 SuperMinis (revision v0.4): every Time of Flight
+timing worked, 0.23 to 0.43 s each.
+
 ## Web editor copies
 
 `p5-webeditor.config.json` publishes each example to the p5.js web editor with
