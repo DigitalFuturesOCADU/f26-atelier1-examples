@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Sequences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Type and colour follow p5js.org/reference, like the GIF controls page. */
+    :root {
+      --sans: 'National Park', 'Helvetica Neue', Arial, sans-serif;
+      --mono: Courier, 'Courier New', monospace;
+      --accent: #b20046;
+      --accent-hi: #ed225d;
+      --box: #f7f7f7;
+      --line: #dddddd;
+      --gray: #545454;
+      --yellow: #dfed33;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--sans);
+      background: #ffffff;
+      color: #000000;
+      padding: 20px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 2em; margin-bottom: 10px; font-weight: 400; border-bottom: 2px solid #000000; padding-bottom: 10px; }
+    h2 { font-size: 1.35em; font-weight: 400; margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    p { margin-bottom: 12px; }
+    .subtitle { margin-bottom: 24px; color: var(--gray); font-size: 0.95em; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hi); }
+    code { font-family: var(--mono); }
+
+    table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.95em; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; background: var(--box); }
+    td.num { font-family: var(--mono); white-space: nowrap; }
+
+    ul.examples { list-style: none; }
+    ul.examples li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    ul.examples a.name { font-weight: 600; }
+    ul.examples .code { font-size: 0.85em; color: var(--gray); margin-left: 6px; }
+    ul.examples .what { display: block; color: var(--gray); font-size: 0.9em; }
+    .flag { display: inline-block; background: #000000; color: #ffffff; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 8px; border-radius: 9999px; margin-left: 6px; vertical-align: 2px; }
+
+    pre {
+      background: var(--box); border: 1px solid var(--line); padding: 14px; margin: 8px 0 14px;
+      font-family: var(--mono); font-size: 0.85em; line-height: 1.5; overflow-x: auto; white-space: pre;
+    }
+    .k { color: #770088; }
+    .s { color: #aa1111; }
+    .d { color: #116644; }
+    .c { color: #994400; }
+    ol.steps { margin: 0 0 12px 22px; }
+    ol.steps li { margin-bottom: 6px; }
+
+    .note { background: var(--box); border-left: 3px solid var(--accent-hi); padding: 14px; margin: 20px 0; font-size: 0.95em; }
+
+    footer { background: var(--yellow); margin: 40px -20px 0; padding: 20px; font-size: 0.9em; }
+    footer a { color: #000000; }
+    footer p { margin-bottom: 4px; }
+
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      footer { margin: 40px -12px 0; padding: 16px 12px; }
+      th, td { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Image Sequences</h1>
+  <p class="subtitle">
+    A folder of numbered photos, played like a GIF. Uses
+    <a href="https://github.com/ertdfgcvb/Sequencer" target="_blank" rel="noopener">Sequencer</a> by Andreas Gysin.
+    Atelier 1 &middot; Class 3. Goes with the <a href="../gif-controls/">GIF controls</a>.
+  </p>
+
+  <h2>Why not a GIF?</h2>
+  <p>A GIF keeps every frame in one file, with only 256 colours. Photos lose their colour, and the file gets very big.
+     An image sequence keeps each frame as its own JPG, in full colour.</p>
+  <table>
+    <tr><th>Sequence</th><th>Frames</th><th>As JPGs</th><th>As one GIF</th></tr>
+    <tr><td>Pig on a turntable, 720 &times; 720</td><td class="num">75</td><td class="num">2.0 MB</td><td class="num">13.3 MB</td></tr>
+    <tr><td>Clouds, 800 &times; 600</td><td class="num">116</td><td class="num">3.6 MB</td><td class="num">32.6 MB</td></tr>
+  </table>
+  <p>The GIFs were made from the same photos, at the same size. They are six to nine times bigger, and they look worse.</p>
+  <p>The cost: a GIF is one file and one <code>loadImage()</code>. A sequence is a whole folder, so it needs a library that loads them all and shows you how far it has got.</p>
+
+  <h2>The examples</h2>
+  <ul class="examples">
+    <li><a class="name" href="01-load-and-play/">01 Load and Play</a><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/01-load-and-play">code</a>
+      <span class="what">Loads 116 photos of the sky with a progress bar, then plays them forward and back. No p5.js. Works on a laptop too.</span></li>
+    <li><a class="name" href="02-drag-to-turn/">02 Drag to Turn</a><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/02-drag-to-turn">code</a>
+      <span class="what">The library's own control. Drag sideways and the pig turns. No p5.js.</span></li>
+    <li><a class="name" href="03-tilt-to-turn/">03 Tilt to Turn</a><span class="flag">phone</span><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/03-tilt-to-turn">code</a>
+      <span class="what">rotationY picks the photo. Level, the pig faces you. Tip either way and it turns. Same four steps as the GIF's 08 Tilt to Scrub.</span></li>
+    <li><a class="name" href="04-turn-on-the-table/">04 Turn It on the Table</a><span class="flag">phone</span><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/04-turn-on-the-table">code</a>
+      <span class="what">Lay the phone flat and turn it like a dial. rotationZ turns the footballer. The phone becomes the turntable.</span></li>
+    <li><a class="name" href="05-shake-to-spin/">05 Shake to Spin</a><span class="flag">phone</span><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/05-shake-to-spin">code</a>
+      <span class="what">deviceShaken() adds speed. The marble spins, then slows to a stop.</span></li>
+    <li><a class="name" href="06-tilt-to-run-time/">06 Tilt to Run Time</a><span class="flag">phone</span><a class="code" href="https://github.com/DigitalFuturesOCADU/f26-atelier1-examples/tree/main/class-03/image-sequences/06-tilt-to-run-time">code</a>
+      <span class="what">Level holds time still. Tip right and the clouds go forward, tip left and they go back. The tilt sets a speed, not a photo.</span></li>
+  </ul>
+
+  <h2>How the code fits together</h2>
+  <p>01 and 02 use Sequencer by itself. In 03 to 06 two libraries share the work, each on its own canvas:</p>
+  <ul style="margin: 0 0 12px 22px;">
+    <li><strong>Sequencer</strong> loads the photos and draws them on the canvas underneath.</li>
+    <li><strong>p5.js and p5-phone</strong> read the phone and decide which photo to show. p5's canvas sits on top. It is see-through, and holds the words and the tap.</li>
+  </ul>
+  <p>Sequencer comes as a module, so <code>index.html</code> hands it to <code>sketch.js</code>:</p>
+<pre><span class="k">&lt;script</span> type=<span class="s">"module"</span><span class="k">&gt;</span>
+  <span class="k">import</span> Sequencer <span class="k">from</span> <span class="s">'https://cdn.jsdelivr.net/gh/ertdfgcvb/Sequencer@0fdc15314a46e4629fe55ba8139261ad5e4c85e7/dist/sequencer.min.js'</span>;
+  window.Sequencer = Sequencer;
+<span class="k">&lt;/script&gt;</span></pre>
+  <p>In <code>setup()</code> you give it the first and last file. It works out the ones in between:</p>
+<pre>seq = Sequencer.make({
+  canvas: document.querySelector(<span class="s">'#sequence'</span>),
+  from: <span class="s">'frames/001.jpg'</span>,
+  to: <span class="s">'frames/075.jpg'</span>,
+  playMode: <span class="s">'none'</span>,      <span class="c">// p5 picks the photo, not the library</span>
+  scaleMode: <span class="s">'contain'</span>,  <span class="c">// or 'cover' to fill the screen</span>
+  queueComplete: () =&gt; { ready = <span class="d">true</span>; },
+});</pre>
+  <p>Then <code>draw()</code> works out a frame number, the same way as with a GIF, and shows it:</p>
+<pre><span class="k">function</span> showFrame(n) {
+  seq.current = n;
+  seq.drawImage(n);
+}</pre>
+  <p>Other <code>playMode</code> values let the library do it alone: <code>'auto'</code> plays, <code>'drag'</code> follows a finger, <code>'hover'</code> follows the mouse.
+     The full list of options is in the <a href="https://github.com/ertdfgcvb/Sequencer#options" target="_blank" rel="noopener">Sequencer README</a>.</p>
+
+  <h2>Make your own</h2>
+  <p>Any video can become a sequence. So can a burst of photos, or a GIF. You need one folder of JPGs named <code>001.jpg</code>, <code>002.jpg</code>, and so on.</p>
+  <p>From a video, with <a href="https://ffmpeg.org" target="_blank" rel="noopener">ffmpeg</a>. This keeps 15 frames a second, 720 pixels wide:</p>
+<pre>mkdir frames
+ffmpeg -i clip.mov -vf "fps=15,scale=720:-1" -q:v 4 frames/%03d.jpg</pre>
+  <p>From a GIF. These come out as PNG files, so end <code>from:</code> and <code>to:</code> with <code>.png</code>:</p>
+<pre>ffmpeg -i stitch.gif frames/%03d.png</pre>
+  <p>Premiere, After Effects and Photoshop can all export a video as a JPEG sequence too.</p>
+  <ol class="steps">
+    <li>Put the <code>frames</code> folder next to <code>sketch.js</code>.</li>
+    <li>Change <code>to:</code> to your last file, for example <code>'frames/090.jpg'</code>.</li>
+    <li>Open it on the phone and check the loading count reaches the end.</li>
+  </ol>
+  <div class="note">
+    <strong>Keep it phone sized.</strong> 720 pixels wide is plenty for a phone screen. Between 50 and 150 photos loads in a few seconds.
+    For a turntable, 60 to 75 photos make a smooth full turn.
+  </div>
+
+  <footer>
+    <p>Sequencer is by <a href="https://ertdfgcvb.xyz" target="_blank" rel="noopener">Andreas Gysin</a>, MIT licence. The pig, footballer, marble and cloud photos come from its examples, cropped and resized.</p>
+    <p><a href="../../">All Atelier 1 examples</a></p>
+  </footer>
+</div>
+</body>
+</html>

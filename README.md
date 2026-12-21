@@ -73,6 +73,31 @@ Open a folder on a phone to run it full screen.
 The demo folders' `index.html` carries a short script that lets the reference page
 pass another GIF in with `?gif=`. It is safe to delete from a copied sketch.
 
+## Class 3 · Image Sequences
+
+[class-03/image-sequences/](class-03/image-sequences/) is the same idea as a GIF, but
+each frame is its own JPG in a `frames/` folder, named `001.jpg`, `002.jpg` and so on.
+Photos keep their colour, and the folder is six to nine times smaller than the same
+frames as one GIF. The page explains why, how to make frames with ffmpeg, and how the
+code fits together.
+
+The sequences are loaded and drawn by [Sequencer](https://github.com/ertdfgcvb/Sequencer)
+by Andreas Gysin (MIT licence), from jsDelivr, pinned to commit `0fdc153`. The photos
+come from its examples, cropped and resized to 720 px. 01 and 02 use Sequencer by
+itself. In 03 to 06 Sequencer draws on a canvas underneath and a see-through p5 canvas
+on top reads the phone and calls `seq.drawImage(n)`. Sequencer is a module, so each
+`index.html` imports it and hands it on as `window.Sequencer`. In `03-tilt-to-turn`
+the frames are renumbered so that the middle one, `038.jpg`, faces the viewer.
+
+| Sketch | Input → sequence | What it does |
+| --- | --- | --- |
+| [01-load-and-play](class-03/image-sequences/01-load-and-play/) | none: `playMode: 'auto'` | loads 116 sky photos with a progress bar, then plays forward and back |
+| [02-drag-to-turn](class-03/image-sequences/02-drag-to-turn/) | `playMode: 'drag'` | the library's own drag turns the pig |
+| [03-tilt-to-turn](class-03/image-sequences/03-tilt-to-turn/) | `rotationY` → photo | phone: tilt turns the pig |
+| [04-turn-on-the-table](class-03/image-sequences/04-turn-on-the-table/) | `rotationZ` → photo | phone: flat on the table, turn it like a dial |
+| [05-shake-to-spin](class-03/image-sequences/05-shake-to-spin/) | `deviceShaken()` → speed | phone: the marble spins, then slows |
+| [06-tilt-to-run-time](class-03/image-sequences/06-tilt-to-run-time/) | `rotationY` → speed | phone: tip to run the clouds forward or back |
+
 ## Class 3 · Images from an API
 
 [class-03/shake-for-a-new-image/](class-03/shake-for-a-new-image/) has no image file of
